@@ -6,7 +6,7 @@ author: The Sufferer
 category: history
 tags: [treble, champions-league, 1999, fergie-time]
 mood: 10
-featured: true
+featured: false
 ---
 
 There are nights you remember, and then there's 26 May 1999 at the Camp Nou.
