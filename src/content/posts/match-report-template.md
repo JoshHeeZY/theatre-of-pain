@@ -7,6 +7,7 @@ category: match-reports
 tags: [template, premier-league]
 mood: 8
 score: "United 2–1 The Opposition"
+draft: true
 ---
 
 *This is an example post showing the match report format. Copy this file, update the frontmatter (`title`, `score`, `mood`, `pubDate`) and replace the text below with the real thing.*
