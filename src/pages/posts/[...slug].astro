@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PainMeter from '../../components/PainMeter.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import PostCard from '../../components/PostCard.astro';
+import Comments from '../../components/Comments.astro';
 import { getPosts, formatDate, readingTime, type Post } from '../../lib';
 import { CATEGORIES } from '../../consts';
 
@@ -41,6 +42,8 @@ const { title, description, pubDate, updatedDate, author, category, tags, mood, 
       {tags.length > 0 && (
         <ul class="tags">{tags.map((t) => <li>#{t}</li>)}</ul>
       )}
+
+      <Comments />
 
       <nav class="pager" aria-label="More posts">
         {older ? <a href={`/posts/${older.id}/`}><span class="meta">← Older</span>{older.data.title}</a> : <span />}

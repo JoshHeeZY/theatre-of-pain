@@ -12,3 +12,12 @@ export const CATEGORIES = {
 
 export type CategoryKey = keyof typeof CATEGORIES;
 export const CATEGORY_KEYS = Object.keys(CATEGORIES) as [CategoryKey, ...CategoryKey[]];
+
+// Giscus comments (https://giscus.app). Comments are stored as GitHub Discussions in the repo.
+// repoId and categoryId come from the giscus.app configuration page.
+export const GISCUS = {
+  repo: 'JoshHeeZY/theatre-of-pain',
+  repoId: '',
+  category: 'Announcements',
+  categoryId: '',
+} as const;
