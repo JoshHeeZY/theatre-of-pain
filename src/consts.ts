@@ -17,7 +17,7 @@ export const CATEGORY_KEYS = Object.keys(CATEGORIES) as [CategoryKey, ...Categor
 // repoId and categoryId come from the giscus.app configuration page.
 export const GISCUS = {
   repo: 'JoshHeeZY/theatre-of-pain',
-  repoId: '',
+  repoId: 'R_kgDOV0-LkQ',
   category: 'Announcements',
-  categoryId: '',
+  categoryId: 'DIC_kwDOV0-Lkc4DMi5c',
 } as const;
