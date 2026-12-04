@@ -3,15 +3,30 @@ import type { Post } from '../lib';
 import { formatDate } from '../lib';
 import { CATEGORIES } from '../consts';
 import PainMeter from './PainMeter.astro';
+import { Image } from 'astro:assets';
 
 interface Props { post: Post; lead?: boolean }
 const { post, lead = false } = Astro.props;
-const { title, description, pubDate, category, score, mood, author } = post.data;
+const { title, description, pubDate, category, score, mood, author, image, imageAlt } = post.data;
 ---
 <article class:list={['card', { lead }]}>
-  <div class="art" aria-hidden="true">
-    {score ? <span class="score">{score}</span> : <span class="glyph">{CATEGORIES[category].label}</span>}
-  </div>
+  {image ? (
+    <a class="art has-photo" href={`/posts/${post.id}/`} tabindex="-1">
+      <Image
+        src={image}
+        alt={imageAlt}
+        widths={lead ? [600, 900, 1300] : [400, 700, 1000]}
+        sizes={lead ? '(max-width: 760px) 100vw, 700px' : '(max-width: 600px) 100vw, 400px'}
+        loading={lead ? 'eager' : 'lazy'}
+        class="photo"
+      />
+      {score && <span class="score badge">{score}</span>}
+    </a>
+  ) : (
+    <div class="art" aria-hidden="true">
+      {score ? <span class="score">{score}</span> : <span class="glyph">{CATEGORIES[category].label}</span>}
+    </div>
+  )}
   <div class="body">
     <a class="kicker" href={`/category/${category}/`}>{CATEGORIES[category].label}</a>
     <h3><a href={`/posts/${post.id}/`}>{title}</a></h3>
@@ -34,6 +49,10 @@ const { title, description, pubDate, category, score, mood, author } = post.data
       linear-gradient(135deg, var(--red) 0%, var(--red-dark) 70%, #000 140%);
     color: #fff;
   }
+  .has-photo { position: relative; padding: 0; overflow: hidden; background: #000; }
+  .photo { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+  .card:hover .photo { transform: scale(1.03); }
+  .badge { position: absolute; left: 0; bottom: 0; background: rgb(0 0 0 / 0.78); padding: 0.3rem 0.75rem; border-left: 5px solid var(--red); font-size: clamp(1rem, 2.4vw, 1.25rem) !important; }
   .score { font-family: var(--font-head); font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 700; text-transform: uppercase; color: var(--gold); }
   .glyph { font-family: var(--font-head); text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.55; font-size: 0.95rem; }
   .body { padding: 1.1rem 1.25rem 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }

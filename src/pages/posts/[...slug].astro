@@ -5,6 +5,7 @@ import PainMeter from '../../components/PainMeter.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import PostCard from '../../components/PostCard.astro';
 import Comments from '../../components/Comments.astro';
+import { Image } from 'astro:assets';
 import { getPosts, formatDate, readingTime, type Post } from '../../lib';
 import { CATEGORIES } from '../../consts';
 
@@ -19,7 +20,7 @@ export async function getStaticPaths() {
 interface Props { post: Post; newer?: Post; older?: Post; related: Post[] }
 const { post, newer, older, related } = Astro.props;
 const { Content } = await render(post);
-const { title, description, pubDate, updatedDate, author, category, tags, mood, score } = post.data;
+const { title, description, pubDate, updatedDate, author, category, tags, mood, score, image, imageAlt, imageCredit } = post.data;
 ---
 <BaseLayout title={title} description={description}>
   <div class="layout">
@@ -36,6 +37,13 @@ const { title, description, pubDate, updatedDate, author, category, tags, mood, 
         </div>
         <PainMeter mood={mood} />
       </header>
+
+      {image && (
+        <figure class="hero">
+          <Image src={image} alt={imageAlt} widths={[700, 1000, 1400]} sizes="(max-width: 900px) 100vw, 820px" loading="eager" />
+          {imageCredit && <figcaption>{imageCredit}</figcaption>}
+        </figure>
+      )}
 
       <div class="prose"><Content /></div>
 
@@ -67,6 +75,9 @@ const { title, description, pubDate, updatedDate, author, category, tags, mood, 
   h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0.25rem 0 0; }
   .standfirst { font-size: 1.25rem; font-style: italic; color: var(--muted); margin: 0; }
   .scoreline { font-family: var(--font-head); text-transform: uppercase; font-weight: 700; font-size: 1.5rem; background: #000; color: var(--gold); padding: 0.35rem 1rem; border-left: 6px solid var(--red); }
+  .hero { margin: 0 0 2rem; }
+  .hero img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .hero figcaption { font-family: var(--font-head); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 0.4rem; }
   .tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2rem 0; }
   .tags li { font-family: var(--font-head); font-size: 0.8rem; letter-spacing: 0.05em; border: 1px solid var(--line); padding: 0.2rem 0.6rem; color: var(--muted); }
   .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
