@@ -5,7 +5,7 @@ import PainMeter from '../../components/PainMeter.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import PostCard from '../../components/PostCard.astro';
 import Comments from '../../components/Comments.astro';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { getPosts, formatDate, readingTime, type Post } from '../../lib';
 import { CATEGORIES } from '../../consts';
 
@@ -21,8 +21,14 @@ interface Props { post: Post; newer?: Post; older?: Post; related: Post[] }
 const { post, newer, older, related } = Astro.props;
 const { Content } = await render(post);
 const { title, description, pubDate, updatedDate, author, category, tags, mood, score, image, imageAlt, imageCredit } = post.data;
+
+// Share card: a 1200×630 crop of the header photo if there is one, else the generated card.
+const shareImage = image
+  ? { src: (await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 })).src, alt: imageAlt || title }
+  : { src: `/og/posts/${post.id}.png`, alt: `${title}${score ? ` (${score})` : ''}. Pain-o-Meter ${mood}/10.` };
+const article = { published: pubDate, modified: updatedDate, section: CATEGORIES[category].label, tags };
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} image={shareImage} article={article}>
   <div class="layout">
     <article>
       <header class="post-head">
