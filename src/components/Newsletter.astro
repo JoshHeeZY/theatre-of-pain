@@ -12,10 +12,10 @@ const id = `newsletter-email-${variant}`;
 ---
 {enabled && (
   <section class:list={['newsletter', variant]} aria-labelledby={`${id}-title`}>
-    <h4 id={`${id}-title`}>{variant === 'inline' ? 'Suffer with us' : 'Never miss the pain'}</h4>
+    <h4 id={`${id}-title`}>{variant === 'inline' ? 'Get new posts by email' : 'Newsletter'}</h4>
     <p class="blurb">
       {variant === 'inline'
-        ? 'Get every match report, transfer rumour and existential crisis in your inbox. Free, no spam, unsubscribe whenever the hope runs out.'
+        ? 'Match reports, transfer talk and opinion, sent when a new post goes up. Free, and you can unsubscribe any time.'
         : 'New posts straight to your inbox. Free, no spam.'}
     </p>
     <form action={action} method="post" target="_blank">
