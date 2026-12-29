@@ -1,6 +1,7 @@
 ---
 import { getPosts, formatDate } from '../lib';
-import { CATEGORIES } from '../consts';
+import { CATEGORIES, BUTTONDOWN } from '../consts';
+import Newsletter from './Newsletter.astro';
 const posts = await getPosts();
 const latest = posts.slice(0, 5);
 const counts = Object.fromEntries(Object.keys(CATEGORIES).map((k) => [k, posts.filter((p) => p.data.category === k).length]));
@@ -28,11 +29,15 @@ const avgMood = posts.length ? (posts.reduce((s, p) => s + p.data.mood, 0) / pos
       ))}
     </ul>
   </section>
-  <section class="box sub">
-    <h4>Never miss the pain</h4>
-    <p class="small">Subscribe via RSS in your reader of choice.</p>
-    <a class="btn" href="/rss.xml">Get the RSS feed</a>
-  </section>
+  {BUTTONDOWN.username ? (
+    <Newsletter variant="sidebar" />
+  ) : (
+    <section class="box sub">
+      <h4>Never miss the pain</h4>
+      <p class="small">Subscribe via RSS in your reader of choice.</p>
+      <a class="btn" href="/rss.xml">Get the RSS feed</a>
+    </section>
+  )}
 </aside>
 
 <style>

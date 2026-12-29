@@ -5,6 +5,7 @@ import PainMeter from '../../components/PainMeter.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import PostCard from '../../components/PostCard.astro';
 import Comments from '../../components/Comments.astro';
+import Newsletter from '../../components/Newsletter.astro';
 import { Image, getImage } from 'astro:assets';
 import { getPosts, formatDate, readingTime, type Post } from '../../lib';
 import { CATEGORIES } from '../../consts';
@@ -56,6 +57,8 @@ const article = { published: pubDate, modified: updatedDate, section: CATEGORIES
       {tags.length > 0 && (
         <ul class="tags">{tags.map((t) => <li>#{t}</li>)}</ul>
       )}
+
+      <Newsletter />
 
       <Comments />
 
