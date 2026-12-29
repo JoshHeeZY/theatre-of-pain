@@ -21,3 +21,11 @@ export const GISCUS = {
   category: 'Announcements',
   categoryId: 'DIC_kwDOV0-Lkc4DMi5c',
 } as const;
+
+// Buttondown newsletter (https://buttondown.com). Set username to your Buttondown username
+// (Settings → Basics). Until it is set, the signup forms stay hidden and the sidebar
+// shows the RSS link instead. In Buttondown, turn on RSS-to-email with
+// https://theatre-of-pain.netlify.app/rss.xml so each new post is emailed automatically.
+export const BUTTONDOWN = {
+  username: '',
+} as const;
